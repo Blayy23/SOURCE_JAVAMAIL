@@ -35,6 +35,13 @@ public class EmailListServlet extends HttpServlet {
             String email = request.getParameter("email");
 
             User user = new User(firstName, lastName, email);
+            
+            if (UserDB.emailExists(email)) {
+                String message = "Email này đã tồn tại trong hệ thống. Vui lòng nhập email khác.";
+                request.setAttribute("message", message);
+                request.setAttribute("user", user);
+                url = "/index.jsp";
+            } else {
             UserDB.insert(user);
             request.setAttribute("user", user);
 
@@ -70,7 +77,7 @@ public class EmailListServlet extends HttpServlet {
             }
 
             url = "/thanks.jsp";
-        }
+        }}
 
         getServletContext()
                 .getRequestDispatcher(url)
